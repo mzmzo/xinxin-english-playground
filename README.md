@@ -4,6 +4,10 @@
 [![Made with](https://img.shields.io/badge/Made%20with-HTML%2FCSS%2FJS-blue.svg)](https://github.com/mzmzo/xinxin-english-playground)
 [![PWA](https://img.shields.io/badge/PWA-offline%20ready-green.svg)](#-功能一览)
 
+## 🌐 在线体验
+
+**[打开演示站点](https://mzmzo.github.io/xinxin-english-playground/)** —— 无需安装，浏览器直接玩（建议使用手机或桌面 Chrome，首次加载约 6MB 音频）。
+
 > 中文名：歆歆英语乐园 —— 一个面向家庭、专为 3-5 岁幼儿园宝宝设计的英语启蒙工作台，兼顾趣味性与低龄儿童使用习惯，后期可平滑过渡到小学英语。
 
 纯静态站点，无后端依赖；学习数据仅保存在本机浏览器（localStorage + IndexedDB），录音不会上传。所有发音音频内置在项目中，离线也能使用。
@@ -35,6 +39,8 @@ python3 -m http.server 8899
 > 说明：默认使用剑桥词典真人发音（本地 MP3，无需联网）；所有发音都在应用内播放，不会跳到外部网页，全部发音优先用内置音频：剑桥=真人录音，Oxford=英式音频，其余=美式音频并按语速区分，切换后点任意 🔊 即可听出区别；自己填写的自我介绍等动态内容才用系统语音兜底。绘本下载的离线 HTML 也内嵌了对应音频。录音与浏览器通知需要用户授权，建议在 HTTPS 环境下使用。
 
 ## ☁️ 部署
+
+**当前演示站点**：https://mzmzo.github.io/xinxin-english-playground/ （GitHub Pages，分支 `main`）。
 
 纯静态站点，可直接托管到 GitHub Pages、EdgeOne Pages、Cloudflare Pages 等任意静态托管服务，无需构建步骤。站点入口为根目录 `index.html`；仓库里已提交预打包的 `assets/js/app.compat.js`，兼容旧版微信内置浏览器（不支持 ES Module / 可选链）与安卓 WebView。
 
