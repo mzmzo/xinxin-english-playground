@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#74b9ff">
+<meta name="description" content="歆歆英语乐园 · 专为3-5岁宝宝设计的英语启蒙工作台">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<script>
+/* ===== 地址栏随机版本号开关（默认关闭） =====
+   URL_VERSION_ENABLED = false → 地址栏不再出现 ?v=时间戳-随机数，静态资源用固定版本号 FIXED_ASSET_V。
+   URL_VERSION_ENABLED = true  → 恢复旧行为：首次打开 / 刷新都换新 v，用于绕开顽固的微信/CDN 缓存。
+   需要打开时把下面这一行改成 true 即可。 */
+var URL_VERSION_ENABLED = false;
+var FIXED_ASSET_V = '4';
+(function () {
+  function newV(){ return String(Date.now()) + '-' + Math.floor(Math.random() * 1000000); }
+  var hash = location.hash || '';
+  var base = location.href.split('#')[0];
+  var m = base.match(/[?&]v=([^&]+)/);
+
+  if (!URL_VERSION_ENABLED) {
+    window.__assetV = FIXED_ASSET_V;
+    /* 静默清掉地址栏里遗留的随机 v：不刷新、不重新请求 */
+    if (m) {
+      try {
+        var u = new URL(location.href);
+        u.searchParams.delete('v');
+        history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
+      } catch (e) {}
+    }
+    document.write('<link rel="stylesheet" href="assets/css/main.css?v=' + FIXED_ASSET_V + '">');
+    return;
+  }
+
+  /* 判断本次加载是不是「刷新」，兼容新旧浏览器：
+     新版用 performance.getEntriesByType('navigation')[0].type === 'reload'，
+     旧内核（微信 / 智慧屏 TV）用 performance.navigation.type === 1。 */
+  var isReload = false;
+  try {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation');
+    if (nav && nav.length && nav[0].type === 'reload') isReload = true;
+  } catch (e) {}
+  if (!isReload && performance.navigation && performance.navigation.type === 1) isReload = true;
+
+  /* 防止极少数内核把 location.replace() 当成 reload 导致无限刷新：
+     刚替换过的新地址（1.5 秒内）不再重复换。 */
+  var stampKey = '__xinxin_v_stamp';
+  var lastStamp = 0;
+  try { lastStamp = Number(sessionStorage.getItem(stampKey)) || 0; } catch (e) {}
+  if (isReload && Date.now() - lastStamp < 1500) isReload = false;
+
+  if (!m || isReload) {
+    var v = newV();
+    window.__assetV = v;
+    var next = m
+      ? base.replace(/([?&])v=[^&]*/, '$1v=' + encodeURIComponent(v))
+      : base + (base.indexOf('?') >= 0 ? '&' : '?') + 'v=' + encodeURIComponent(v);
+    try { sessionStorage.setItem(stampKey, String(Date.now())); } catch (e) {}
+    location.replace(next + hash);
+    return;
+  }
+  window.__assetV = m[1];
+  document.write('<link rel="stylesheet" href="assets/css/main.css?v=' + encodeURIComponent(window.__assetV) + '">');
+})();
+</script>
+<title>歆歆英语乐园 · XinXin English Playground</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌈</text></svg>">
+</head>
+<body>
+<div id="app">
+  <!-- 左侧 48px 窄边栏：12 个菜单项 -->
+  <nav class="rail" id="rail" aria-label="主导航">
+    <div class="rail-logo" title="歆歆英语乐园">🌈</div>
+    <div class="rail-items" id="railItems"></div>
+  </nav>
+
+  <!-- 右侧内容区 -->
+  <main class="main" id="main">
+    <header class="topbar">
+      <button class="btn btn-back" id="backBtn" aria-label="返回"><span class="back-arrow">←</span><span class="back-label">返回</span></button>
+      <div class="topbar-title"><span id="pageEmoji">🏠</span><h1 id="pageTitle">歆歆英语乐园</h1></div>
+      <div class="topbar-tools">
+        <button class="icon-btn" id="quickPron" title="发音选择">🎧</button>
+        <button class="icon-btn" id="quickNight" title="夜间模式">🌙</button>
+      </div>
+    </header>
+    <div class="page-wrap" id="pageWrap">
+      <section class="page" id="page" aria-live="polite">
+        <div class="card" style="text-align:center;padding:40px 20px">
+          <div style="font-size:64px">🌈</div>
+          <h2>歆歆英语乐园</h2>
+          <p class="muted">正在准备好玩的内容…</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 底部彩蛋按钮 -->
+  <button class="easter-egg" id="easterEgg" title="点我有惊喜哦" aria-label="惊喜彩蛋">🎁</button>
+
+  <!-- 撒花星星画布 -->
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- 通用弹窗 -->
+  <div class="modal-mask" id="modalMask" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- 全屏庆祝层 -->
+  <div class="celebrate" id="celebrate" hidden>
+    <div class="celebrate-card">
+      <div class="celebrate-stars">✨ 🎉 ✨</div>
+      <div class="celebrate-icon" id="celebrateIcon">🏆</div>
+      <h2 id="celebrateTitle">太棒啦！</h2>
+      <p id="celebrateText">你获得了一枚新徽章！</p>
+      <button class="btn btn-primary" id="celebrateOk">好耶！</button>
+    </div>
+  </div>
+
+  <!-- 提示气泡 -->
+  <div class="toast" id="toast" aria-live="polite"></div>
+</div>
+
+<!-- 旧版微信/安卓内核可能不支持 ES Module 与可选链，使用预打包的兼容脚本 -->
+<script>
+(function () {
+  'use strict';
+  /* 微信内置浏览器旧内核缺少 Array.prototype.flatMap / flat */
+  if (!Array.prototype.flatMap) {
+    Array.prototype.flatMap = function (fn, thisArg) {
+      var out = [];
+      for (var i = 0; i < this.length; i++) {
+        var v = fn.call(thisArg, this[i], i, this);
+        if (Array.isArray(v)) out = out.concat(v); else out.push(v);
+      }
+      return out;
+    };
+  }
+  if (!Array.prototype.flat) {
+    Array.prototype.flat = function (depth) {
+      var n = depth === undefined ? 1 : Number(depth) || 0;
+      var out = [];
+      for (var i = 0; i < this.length; i++) {
+        var v = this[i];
+        if (Array.isArray(v) && n > 0) out = out.concat(v.flat(n - 1));
+        else out.push(v);
+      }
+      return out;
+    };
+  }
+  if (!Object.values) {
+    Object.values = function (o) {
+      return Object.keys(o).map(function (k) { return o[k]; });
+    };
+  }
+  if (!Object.entries) {
+    Object.entries = function (o) {
+      return Object.keys(o).map(function (k) { return [k, o[k]]; });
+    };
+  }
+  if (!String.prototype.padStart) {
+    String.prototype.padStart = function (n, s) {
+      var str = String(this); s = s === undefined ? ' ' : String(s);
+      while (str.length < n) str = s + str;
+      return str;
+    };
+  }
+  window.__hardReload = function () {
+    /* 开关关闭时普通刷新即可，不再往域名后面拼随机数 */
+    if (!URL_VERSION_ENABLED) { location.reload(); return; }
+    var base = location.href.split('#')[0], hash = location.hash || '';
+    var nv = String(Date.now()) + '-' + Math.floor(Math.random() * 1000000);
+    if (/[?&]v=/.test(base)) base = base.replace(/([?&])v=[^&]*/, '$1v=' + nv);
+    else base += (base.indexOf('?') >= 0 ? '&' : '?') + 'v=' + nv;
+    location.href = base + hash;
+  };
+  function showBootError(e) {
+    if (window.__xinxinBooted) return;
+    if (e && e.target && e.target !== window && e.target.tagName !== 'SCRIPT') return;
+    var page = document.getElementById('page');
+    if (!page) return;
+    window.__xinxinBooted = true;
+    page.innerHTML = '<div class="card" style="text-align:center;padding:40px 20px">' +
+      '<div style="font-size:60px">🌈</div><h2>页面加载慢了一点</h2>' +
+      '<p class="muted">请点右上角 … 选择“刷新”，或换个浏览器再打开。</p>' +
+      '<button class="btn btn-primary" onclick="__hardReload()">重新加载</button></div>';
+  }
+  window.addEventListener('error', showBootError, true);
+  setTimeout(showBootError, 8000);
+})();
+</script>
+<script>document.write('<script src="assets/js/app.compat.js?v=' + encodeURIComponent(window.__assetV) + '"><\/script>');</script>
+</body>
+</html>
