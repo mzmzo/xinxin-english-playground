@@ -62,6 +62,12 @@ classroom.html          「互动课堂」单文件课堂（iframe 内嵌，含�
 npx esbuild assets/js/app.js --bundle --format=iife --target=chrome58 --outfile=assets/js/app.compat.js --minify
 ```
 
+校验内置音频资产是否完整（628 个 MP3、无缺失引用、无残留文件）：
+
+```bash
+python3 scripts/verify-assets.py
+```
+
 ## 🛠️ 技术栈
 
 原生 HTML / CSS / JavaScript（无框架、无运行时依赖），Service Worker 离线缓存，PWA 可安装，esbuild 仅用于生成兼容脚本。
