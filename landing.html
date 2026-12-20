@@ -75,7 +75,7 @@ a{color:inherit;text-decoration:none}
 .l-nav{position:sticky;top:0;z-index:20;background:rgba(246,251,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .l-nav .wrap{display:flex;align-items:center;gap:8px;height:66px}
 .brand{font-weight:800;font-size:19px;letter-spacing:.5px;display:flex;align-items:center;gap:9px}
-.brand .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--sky),var(--mint));display:grid;place-items:center;font-size:15px;color:#fff}
+.brand .dot{width:32px;height:32px;border-radius:50%;background-image:url('assets/img/mascot.jpg');background-size:cover;background-position:center 38%;display:inline-block;flex:none;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.12)}
 .l-nav .links{margin-left:auto;display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--ink-soft)}
 .l-nav .links a:hover{color:var(--sky-deep)}
 .l-nav .gh{display:flex;align-items:center;gap:7px;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);font-weight:700;font-size:14px;background:#fff}
@@ -203,7 +203,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 <body>
 
 <nav class="l-nav"><div class="wrap">
-  <a class="brand" href="#top"><span class="dot">🌈</span>歆歆英语乐园</a>
+  <a class="brand" href="#top"><span class="dot" role="img" aria-label="长颈鹿宝宝头像"></span>歆歆英语乐园</a>
   <div class="links"><a href="#why">为什么选它</a><a href="#features">功能一览</a><a href="#faq">常见问题</a></div>
   <a class="gh" href="https://github.com/mzmzo/xinxin-english-playground" target="_blank" rel="noopener">★ GitHub</a>
 </div></nav>
