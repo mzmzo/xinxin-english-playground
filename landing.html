@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>歆歆英语乐园 — 给 3-5 岁孩子的离线英语启蒙</title>
+<meta name="description" content="面向 3-5 岁幼儿的免费英语启蒙工具：14 个互动模块、628 个真人发音音频、173 个单词、20 本点读绘本。纯静态网页，离线可用，学习数据只存本机，不收集儿童信息。MIT 开源。">
+<meta name="keywords" content="幼儿英语启蒙,3-5岁英语,儿童英语,英语启蒙APP,离线英语,真人发音,点读绘本,免费英语启蒙,开源教育工具">
+<meta name="author" content="mzmzo">
+<link rel="canonical" href="https://mzmzo.github.io/xinxin-english-playground/landing.html">
+
+<!-- Open Graph / 社交分享 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="歆歆英语乐园">
+<meta property="og:title" content="歆歆英语乐园 — 让孩子的第一句英语，从游戏开始">
+<meta property="og:description" content="14 个互动模块、628 个真人发音、20 本点读绘本。离线可用，不收集数据，打开浏览器就能玩。">
+<meta property="og:url" content="https://mzmzo.github.io/xinxin-english-playground/landing.html">
+<meta property="og:image" content="https://mzmzo.github.io/xinxin-english-playground/assets/og-cover.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="歆歆英语乐园 — 给 3-5 岁孩子的离线英语启蒙">
+<meta name="twitter:description" content="免费、离线、不收集数据的幼儿英语启蒙工具。">
+
+<!-- 结构化数据：软件应用 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "歆歆英语乐园 (XinXin English Playground)",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web browser (iOS, Android, Windows, macOS)",
+  "description": "面向 3-5 岁幼儿的英语启蒙网页工具，含 14 个互动模块、628 个真人发音音频、173 个单词、20 本点读绘本，离线可用。",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://mzmzo.github.io/xinxin-english-playground/",
+  "codeRepository": "https://github.com/mzmzo/xinxin-english-playground",
+  "author": { "@type": "Person", "name": "mzmzo" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+  "audience": { "@type": "Audience", "audienceType": "3-5 岁幼儿及家长" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"这个工具收费吗？","acceptedAnswer":{"@type":"Answer","text":"完全免费，开源（MIT 许可），没有内购也没有广告。"}},
+    {"@type":"Question","name":"会收集孩子的个人信息吗？","acceptedAnswer":{"@type":"Answer","text":"不会。所有学习记录只保存在本机浏览器，不上传、不收集任何儿童数据。"}},
+    {"@type":"Question","name":"没有网络能用吗？","acceptedAnswer":{"@type":"Answer","text":"可以。628 个发音音频全部内置在项目里，离线也能正常发声。"}},
+    {"@type":"Question","name":"适合多大孩子？","acceptedAnswer":{"@type":"Answer","text":"为 3-5 岁设计，可平滑过渡到小学英语。"}}
+  ]
+}
+</script>
+
+<style>
+:root{
+  --sky:#4a9fe0; --sky-deep:#1c5d8c; --ink:#17324d; --ink-soft:#4d6479;
+  --coral:#ff7a5c; --mint:#2fb6a3; --sun:#f7c948;
+  --paper:#f6fbff; --white:#fff; --line:#dbe9f4; --wash:#eaf5fd;
+  --shadow:0 18px 50px -22px rgba(28,93,140,.45);
+  --r-lg:28px; --r-md:18px;
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Avenir Next Rounded","Trebuchet MS",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+
+/* nav */
+.l-nav{position:sticky;top:0;z-index:20;background:rgba(246,251,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.l-nav .wrap{display:flex;align-items:center;gap:8px;height:66px}
+.brand{font-weight:800;font-size:19px;letter-spacing:.5px;display:flex;align-items:center;gap:9px}
+.brand .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--sky),var(--mint));display:grid;place-items:center;font-size:15px;color:#fff}
+.l-nav .links{margin-left:auto;display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--ink-soft)}
+.l-nav .links a:hover{color:var(--sky-deep)}
+.l-nav .gh{display:flex;align-items:center;gap:7px;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);font-weight:700;font-size:14px;background:#fff}
+.l-nav .gh:hover{border-color:var(--sky);color:var(--sky-deep)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:78px 0 66px;background:radial-gradient(120% 90% at 88% 8%,#dff1fd 0%,transparent 55%),radial-gradient(90% 70% at 5% 90%,#e6f7f2 0%,transparent 55%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--sky-deep);background:#fff;border:1px solid var(--line);padding:7px 15px;border-radius:999px;box-shadow:0 6px 18px -12px var(--sky)}
+.tag .pulse{width:8px;height:8px;background:var(--coral);border-radius:50%}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.22;letter-spacing:-1px;margin:22px 0 18px;font-weight:800}
+h1 em{font-style:normal;color:var(--sky-deep);position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:9px;background:var(--sun);opacity:.45;border-radius:6px;z-index:-1}
+.lede{font-size:17px;color:var(--ink-soft);max-width:520px;margin-bottom:30px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:16px;font-weight:800;font-size:16px;transition:transform .18s ease,box-shadow .18s ease}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 14px 30px -14px var(--coral)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px var(--coral)}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--sky);color:var(--sky-deep)}
+.hint{font-size:12.5px;color:var(--ink-soft);margin-top:16px;display:flex;align-items:center;gap:6px}
+
+/* hero visual: letter card stack */
+.stage{position:relative;height:390px;display:grid;place-items:center}
+.orbit{position:absolute;width:360px;height:360px;border:1.5px dashed #cbe3f5;border-radius:50%}
+.orbit.two{width:270px;height:270px;border-style:solid;border-color:#e0effa}
+.card{position:absolute;width:150px;height:178px;background:#fff;border-radius:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--line);opacity:0;transform:translateY(26px) rotate(var(--rot));animation:pop .7s cubic-bezier(.2,.9,.3,1.3) forwards}
+.card .big{font-size:62px;font-weight:800;color:var(--sky-deep);line-height:1}
+.card .word{font-size:14px;color:var(--ink-soft);margin-top:10px;font-weight:600}
+.card .emo{font-size:34px;margin-top:4px}
+.card.a{--rot:-13deg;left:calc(50% - 190px);top:60px;animation-delay:.15s}
+.card.b{--rot:11deg;right:calc(50% - 185px);top:48px;animation-delay:.28s}
+.card.c{--rot:-4deg;left:calc(50% - 75px);top:120px;width:160px;height:190px;border-color:var(--coral);z-index:3;animation-delay:.42s}
+.card.c .big{color:var(--coral)}
+.spk{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 12px 26px -12px var(--ink)}
+.spk .bars{display:flex;gap:2px;align-items:flex-end;height:13px}
+.spk .bars i{width:3px;background:var(--sun);border-radius:2px;animation:eq .9s ease-in-out infinite alternate}
+.spk .bars i:nth-child(1){height:6px}.spk .bars i:nth-child(2){height:13px;animation-delay:.15s}.spk .bars i:nth-child(3){height:9px;animation-delay:.3s}.spk .bars i:nth-child(4){height:12px;animation-delay:.1s}
+@keyframes pop{to{opacity:1;transform:translateY(0) rotate(var(--rot))}}
+@keyframes eq{to{height:4px}}
+
+/* stat ribbon */
+.ribbon{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.ribbon .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-top:26px;padding-bottom:26px}
+.stat{display:flex;align-items:baseline;gap:10px;justify-content:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat b{font-size:32px;font-weight:800;color:var(--sky-deep);letter-spacing:-1px}
+.stat span{font-size:13px;color:var(--ink-soft);font-weight:600}
+
+/* section base */
+section{padding:86px 0}
+.eyebrow{font-size:13px;font-weight:800;color:var(--coral);letter-spacing:1px;margin-bottom:10px}
+h2{font-size:clamp(27px,3.6vw,38px);line-height:1.3;font-weight:800;letter-spacing:-.5px;margin-bottom:14px}
+.sub{color:var(--ink-soft);font-size:16px;max-width:620px}
+
+/* why — magazine rows */
+.why{background:#fff}
+.why-list{margin-top:38px;border-top:1px solid var(--line)}
+.why-row{display:grid;grid-template-columns:64px 1fr 1.1fr;gap:22px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.ico{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;font-size:27px;background:var(--wash)}
+.why-row:nth-child(2) .ico{background:#eafaf6}.why-row:nth-child(3) .ico{background:#fff5e2}.why-row:nth-child(4) .ico{background:#fdeee9}
+.why-row h3{font-size:20px;font-weight:800}
+.why-row p{color:var(--ink-soft);font-size:15px}
+
+/* features grid */
+.feat-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.group{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 30px;box-shadow:0 10px 30px -26px var(--sky-deep)}
+.group h3{font-size:18px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.group h3 .chip{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:16px;background:var(--wash)}
+.group ul{list-style:none;display:grid;gap:11px}
+.group li{font-size:14.5px;color:var(--ink-soft);padding-left:22px;position:relative}
+.group li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.group:nth-child(2) li::before{background:var(--sun)}
+.group:nth-child(3) li::before{background:var(--sky)}
+.group:nth-child(4) li::before{background:var(--coral)}
+
+/* parent concerns */
+.care{background:linear-gradient(180deg,#fff 0%,var(--wash) 100%)}
+.care-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.qa{background:#fff;border-radius:var(--r-md);padding:26px;border-top:4px solid var(--sky)}
+.qa:nth-child(2){border-top-color:var(--mint)}.qa:nth-child(3){border-top-color:var(--coral)}
+.qa .q{font-weight:800;font-size:17px;margin-bottom:10px}
+.qa .a{color:var(--ink-soft);font-size:14.5px}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:20px 2px}
+summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--sky);font-weight:400;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink-soft);font-size:15px;margin-top:14px;padding-right:30px}
+
+/* final cta */
+.final{text-align:center;padding:76px 24px;background:var(--sky-deep);color:#fff}
+.final h2{color:#fff;font-size:clamp(28px,4vw,42px)}
+.final p{opacity:.85;margin:14px auto 28px;max-width:520px}
+.final .btn-primary{background:var(--sun);color:var(--ink);box-shadow:0 16px 34px -16px #000}
+.final .btn-primary:hover{transform:translateY(-2px)}
+
+/* footer */
+footer{padding:34px 0;background:#12324a;color:#bcd3e4;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:20px}
+  .stage{height:340px;order:-1}
+  .l-nav .links{display:none}
+  .ribbon .wrap{grid-template-columns:repeat(2,1fr);gap:18px 0}
+  .stat:nth-child(2){border-right:none}
+  .groups,.care-grid{grid-template-columns:1fr}
+  .why-row{grid-template-columns:52px 1fr;gap:14px}
+  .why-row p{grid-column:2}
+  .ico{width:48px;height:48px;font-size:23px}
+  section{padding:64px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .card{opacity:1;transform:rotate(var(--rot))}
+}
+</style>
+</head>
+<body>
+
+<nav class="l-nav"><div class="wrap">
+  <a class="brand" href="#top"><span class="dot">🌈</span>歆歆英语乐园</a>
+  <div class="links"><a href="#why">为什么选它</a><a href="#features">功能一览</a><a href="#faq">常见问题</a></div>
+  <a class="gh" href="https://github.com/mzmzo/xinxin-english-playground" target="_blank" rel="noopener">★ GitHub</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="tag"><span class="pulse"></span>给 3-5 岁的英语启蒙</span>
+    <h1>让孩子的第一句英语，<em>从游戏开始</em></h1>
+    <p class="lede">14 个互动模块、628 个真人发音、20 本点读绘本。不用联网、不收集数据，打开浏览器就能玩——把启蒙变成孩子每天主动想玩的事。</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://mzmzo.github.io/xinxin-english-playground/" target="_blank" rel="noopener">▶ 打开就能玩</a>
+      <a class="btn btn-ghost" href="#features">看看有什么功能</a>
+    </div>
+    <p class="hint">✓ 完全免费 &nbsp; ✓ 无需注册 &nbsp; ✓ 手机 / 平板 / 电脑 / 电视都能用</p>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="orbit"></div><div class="orbit two"></div>
+    <div class="card a"><span class="big">A</span><span class="emo">🍎</span><span class="word">Apple</span></div>
+    <div class="card b"><span class="big">B</span><span class="emo">🐻</span><span class="word">Bear</span></div>
+    <div class="card c"><span class="big">C</span><span class="emo">🐱</span><span class="word">Cat</span></div>
+    <div class="spk"><span class="bars"><i></i><i></i><i></i><i></i></span>真人发音 · 点一下就听</div>
+  </div>
+</div></header>
+
+<div class="ribbon"><div class="wrap">
+  <div class="stat"><b>628</b><span>内置真人发音</span></div>
+  <div class="stat"><b>173</b><span>常用单词</span></div>
+  <div class="stat"><b>20</b><span>点读绘本</span></div>
+  <div class="stat"><b>14</b><span>互动模块</span></div>
+</div></div>
+
+<section class="why" id="why"><div class="wrap">
+  <div class="eyebrow">为什么选它</div>
+  <h2>真正为低龄孩子和家长考虑过</h2>
+  <p class="sub">不是把成人 App 缩小了事。每一处都为 3-5 岁的手指、注意力和家庭使用场景重新做过。</p>
+  <div class="why-list">
+    <div class="why-row"><div class="ico">📴</div><h3>断网也能学</h3><p>628 个发音音频全部内置在网页里。坐车、飞机、没有 Wi-Fi 都能正常发声，不依赖设备语音包。</p></div>
+    <div class="why-row"><div class="ico">🎙️</div><h3>真人发音，不是机器音</h3><p>26 个字母、173 个单词用剑桥真人录音，还能在英美发音之间切换，点哪个读哪个。</p></div>
+    <div class="why-row"><div class="ico">🔒</div><h3>孩子的数据，只留在家里</h3><p>学习记录只存在本机浏览器，不上传、不收集、不追踪。没有账号，也没有广告。</p></div>
+    <div class="why-row"><div class="ico">🆓</div><h3>免费，而且开源</h3><p>MIT 许可，没有内购。纯静态网页，可直接部署到任意静态托管，一家人用或自己改造都行。</p></div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="feat-head">
+    <div><div class="eyebrow">功能一览</div><h2>从认字母到读绘本，一条线走下来</h2></div>
+    <p class="sub">14 个模块分成「学、玩、习惯、家长」四组，按 A→Z 教学进度编排，越学越难却越玩越想玩。</p>
+  </div>
+  <div class="groups">
+    <div class="group"><h3><span class="chip">📚</span>学</h3><ul>
+      <li>字母启蒙：大小写卡片、手指描红、配对游戏、字母歌</li>
+      <li>单词闪卡：8 大类 173 个常用词，3 秒自动切换、可收藏</li>
+      <li>短句与自我介绍：5 大场景 60 句，含中文翻译与情景对话</li>
+      <li>英语绘本：20 本低幼绘本逐句点读、跟读录音、可下载离线读</li>
+    </ul></div>
+    <div class="group"><h3><span class="chip">🎮</span>玩</h3><ul>
+      <li>互动课堂：15 套每日课程，星星榜与电视模式</li>
+      <li>5 张游戏大卡：翻翻乐 / 听音点选 / 图片宾果 / 画画 / 律动</li>
+      <li>翻翻乐卡片全部正面朝上，不用记牌，直接找配对</li>
+      <li>每个发音都带 🔊 图标与点击波纹，点一下就有反馈</li>
+    </ul></div>
+    <div class="group"><h3><span class="chip">🏅</span>习惯</h3><ul>
+      <li>每日打卡、连续天数、日历标记</li>
+      <li>分类进度条与首页总览，看得见每天的小进步</li>
+      <li>12 枚成就徽章，带庆祝动画</li>
+      <li>彩蛋：右下角礼物触发撒花</li>
+    </ul></div>
+    <div class="group"><h3><span class="chip">⚙️</span>家长</h3><ul>
+      <li>数学题家长锁，防止孩子误操作设置</li>
+      <li>发音源切换、夜间模式、每日提醒</li>
+      <li>JSON 数据备份导入导出，换设备不丢记录</li>
+      <li>响应式布局，适配手机 / 平板 / 电脑 / 华为智慧屏</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="care"><div class="wrap">
+  <div class="eyebrow">家长最关心</div>
+  <h2>三个问题，先回答清楚</h2>
+  <div class="care-grid">
+    <div class="qa"><div class="q">要花钱吗？</div><div class="a">完全免费，MIT 开源，没有内购、没有广告、不需要注册账号。</div></div>
+    <div class="qa"><div class="q">会收集孩子信息吗？</div><div class="a">不会。学习记录只存在本机浏览器，不上传、不收集任何儿童个人数据。</div></div>
+    <div class="qa"><div class="q">多大孩子能用？</div><div class="a">为 3-5 岁设计，按钮够大、语速放慢；后期可平滑过渡到小学英语。</div></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="eyebrow">常见问题</div>
+  <h2>你可能还想知道</h2>
+  <div class="faq">
+    <details><summary>手机上、电视上都能用吗？</summary><p>可以。界面响应式适配手机、平板、电脑和华为智慧屏（支持触屏与遥控器操作），按钮最小 48px，低龄孩子也点得准。</p></details>
+    <details><summary>发音需要联网吗？会不会跳到外部网页？</summary><p>不用联网。全部发音都用内置音频播放，不会跳到外部网页；播放失败会自动重试并切换备用口音，智慧屏/电视等没有系统语音的设备也能听到。</p></details>
+    <details><summary>更新后要手动清缓存吗？</summary><p>不用。页面打开时会自动更新资源版本，直接在浏览器刷新就能拿到最新版。</p></details>
+    <details><summary>我是开发者，能自己改或部署吗？</summary><p>当然。项目 MIT 开源，纯静态无构建依赖，克隆后起个静态服务器即可运行，也能部署到 GitHub Pages、EdgeOne Pages、Cloudflare Pages 等任意静态托管。详见 GitHub 仓库 README。</p></details>
+  </div>
+</div></section>
+
+<div class="final"><div class="wrap">
+  <h2>今天，就让孩子的第一句英语从玩开始</h2>
+  <p>打开浏览器就能试，不用安装、不用注册。孩子玩得开心，家长也放心。</p>
+  <a class="btn btn-primary" href="https://mzmzo.github.io/xinxin-english-playground/" target="_blank" rel="noopener">▶ 立即体验</a>
+</div></div>
+
+<footer><div class="wrap">
+  <span>© 2026 mzmzo · 以 MIT 许可开源 · 非商业教育工具</span>
+  <span><a href="https://github.com/mzmzo/xinxin-english-playground" target="_blank" rel="noopener">GitHub 仓库</a> &nbsp;·&nbsp; <a href="./">进入应用</a></span>
+</div></footer>
+
+</body>
+</html>

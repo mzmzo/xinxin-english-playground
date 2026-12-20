@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mzmzo.github.io/xinxin-english-playground/sitemap.xml

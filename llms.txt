@@ -1,0 +1,34 @@
+# XinXin English Playground (歆歆英语乐园)
+
+> A free, offline-first English learning web app for children aged 3-5. Built as a pure static site (HTML/CSS/JS, no framework, no backend). MIT licensed. All learning data stays in the browser; no accounts, no tracking, no ads.
+
+This project is an early-childhood English启蒙 (language-learning) tool designed for families. It runs entirely in the browser, bundles 628 real-human-pronunciation audio files, and works offline. It is suitable for kids aged 3-5 and can transition smoothly into primary-school English.
+
+## Key facts
+
+- 14 interactive modules: classroom, home, letters, alphabet, words, phrases, self-introduction, picture books, games, check-in, progress, badges, word book, settings
+- 628 bundled MP3 audio files (~6MB): Cambridge real-human recordings for 26 letters and 173 words, plus US/UK audio for 60 phrases and 123 picture-book sentences
+- 173 common words in 8 categories; 20 picture books with sentence-by-sentence read-aloud; 15 daily lessons sequenced A→Z
+- Offline-capable: all audio is local, no device speech synthesis required, no external page jumps
+- Privacy: data stored only in localStorage / IndexedDB on the user's own device; nothing uploaded; no accounts
+- Accessible: phone, tablet, desktop, and smart TV; minimum 48px buttons; remote-control support
+- Free and open source under MIT license; no in-app purchases, no ads
+
+## Live demo
+
+- https://mzmzo.github.io/xinxin-english-playground/ — the app
+- https://mzmzo.github.io/xinxin-english-playground/landing.html — promotional landing page
+
+## Source code
+
+- https://github.com/mzmzo/xinxin-english-playground
+
+## Documentation
+
+- README.md — full feature list, local run instructions, deployment, directory structure
+- landing.html — visitor-facing product page with FAQ and structured data
+- scripts/verify-assets.py — verifies the integrity of the 628 bundled audio files
+
+## Audience
+
+Parents and families of children aged 3-5 seeking a free, private, offline English-learning tool; educators in early-childhood settings; developers interested in a zero-dependency static PWA example.
